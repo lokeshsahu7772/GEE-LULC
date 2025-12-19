@@ -1,0 +1,574 @@
+//WATER BODIES IN AREA
+
+
+
+var filter = ee.FeatureCollection(ee.FeatureCollection("FAO/GAUL_SIMPLIFIED_500m/2015/level2"))
+  .filter(ee.Filter.eq('ADM2_NAME', 'Indore'))
+.filter(ee.Filter.eq('ADM0_NAME',"India"));
+
+var IndoreMIne = ee.FeatureCollection('projects/ee-patidarvijju9973/assets/2023_mines');
+var IndoreBoundry = filter //.FeatureCollection('projects/ee-patidarvijju9973/assets/buffer_Villegas');
+
+var change = ee.FeatureCollection(
+        [ee.Feature(
+            ee.Geometry.Point([75.97739066759165, 22.61431810750723]),
+            {
+              "class": 1,
+              "system:index": "0"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.98039747129032, 22.613845181038897]),
+            {
+              "class": 1,
+              "system:index": "1"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.94999075195427, 22.660729528124286]),
+            {
+              "class": 1,
+              "system:index": "2"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.95359564087029, 22.662402718541294]),
+            {
+              "class": 1,
+              "system:index": "3"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.83856604265765, 22.621222994108336]),
+            {
+              "class": 1,
+              "system:index": "4"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.82163592552902, 22.60904064513126]),
+            {
+              "class": 1,
+              "system:index": "5"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.79143494398862, 22.689522650750057]),
+            {
+              "class": 1,
+              "system:index": "6"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.83796861500902, 22.806236391851826]),
+            {
+              "class": 1,
+              "system:index": "7"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.83869817586107, 22.806231446818725]),
+            {
+              "class": 1,
+              "system:index": "8"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.94944239683983, 22.659266572866432]),
+            {
+              "class": 1,
+              "system:index": "9"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.95051528044579, 22.657167608224004]),
+            {
+              "class": 1,
+              "system:index": "10"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.95141650267479, 22.66193973607722]),
+            {
+              "class": 1,
+              "system:index": "11"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.94965697356102, 22.664692049714418]),
+            {
+              "class": 1,
+              "system:index": "12"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.9497428042495, 22.665998884341263]),
+            {
+              "class": 1,
+              "system:index": "13"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.95042944975731, 22.665899882153795]),
+            {
+              "class": 1,
+              "system:index": "14"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.95055819579002, 22.664474242733135]),
+            {
+              "class": 1,
+              "system:index": "15"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.95594407149193, 22.663781218219704]),
+            {
+              "class": 1,
+              "system:index": "16"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.95761055972154, 22.666072197459105]),
+            {
+              "class": 1,
+              "system:index": "17"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.95689172770555, 22.666389003809655]),
+            {
+              "class": 1,
+              "system:index": "18"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.95665569331224, 22.66683451150239]),
+            {
+              "class": 1,
+              "system:index": "19"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.9516238692003, 22.66823042623803]),
+            {
+              "class": 1,
+              "system:index": "20"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.83457743942814, 22.528164709996332]),
+            {
+              "class": 1,
+              "system:index": "21"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.83460962593632, 22.529284550440284]),
+            {
+              "class": 1,
+              "system:index": "22"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.84469094979931, 22.522315125763388]),
+            {
+              "class": 1,
+              "system:index": "23"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.84273830163647, 22.520590678917248]),
+            {
+              "class": 1,
+              "system:index": "24"
+            })]);
+            
+var nochange = ee.FeatureCollection(
+        [ee.Feature(
+            ee.Geometry.Point([75.82412475870419, 22.611658772092976]),
+            {
+              "class": 0,
+              "system:index": "0"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.82129234598446, 22.613936703566857]),
+            {
+              "class": 0,
+              "system:index": "1"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.818867629035, 22.612847262785714]),
+            {
+              "class": 0,
+              "system:index": "2"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.8159493856268, 22.61138145612053]),
+            {
+              "class": 0,
+              "system:index": "3"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.8723596538061, 22.658884131098954]),
+            {
+              "class": 0,
+              "system:index": "4"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.89536227831782, 22.65690397111536]),
+            {
+              "class": 0,
+              "system:index": "5"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.89733638415278, 22.653735655723256]),
+            {
+              "class": 0,
+              "system:index": "6"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.8842472041601, 22.675951925424148]),
+            {
+              "class": 0,
+              "system:index": "7"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.87711252818049, 22.67365522293068]),
+            {
+              "class": 0,
+              "system:index": "8"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.87712437046329, 22.678837955638844]),
+            {
+              "class": 0,
+              "system:index": "9"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.80315733733107, 22.722653872455584]),
+            {
+              "class": 0,
+              "system:index": "10"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.80097938361098, 22.724395578863497]),
+            {
+              "class": 0,
+              "system:index": "11"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.80007816138198, 22.723109093316115]),
+            {
+              "class": 0,
+              "system:index": "12"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.81178332152297, 22.725239953246437]),
+            {
+              "class": 0,
+              "system:index": "13"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.80448771300246, 22.72775349765997]),
+            {
+              "class": 0,
+              "system:index": "14"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.80545330824782, 22.726704543795737]),
+            {
+              "class": 0,
+              "system:index": "15"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.81233536683013, 22.734375580971435]),
+            {
+              "class": 0,
+              "system:index": "16"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.80290202647494, 22.722333423456085]),
+            {
+              "class": 0,
+              "system:index": "17"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.81019491413096, 22.725924354317684]),
+            {
+              "class": 0,
+              "system:index": "18"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.81217974880198, 22.726547793686972]),
+            {
+              "class": 0,
+              "system:index": "19"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.80890745380381, 22.719877834627784]),
+            {
+              "class": 0,
+              "system:index": "20"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.85858484862092, 22.719934832893603]),
+            {
+              "class": 0,
+              "system:index": "21"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.85819324610475, 22.720570669898276]),
+            {
+              "class": 0,
+              "system:index": "22"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.85636754464119, 22.722715603671578]),
+            {
+              "class": 0,
+              "system:index": "23"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.85640911888092, 22.722413771749967]),
+            {
+              "class": 0,
+              "system:index": "24"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.85310269184355, 22.64161100461884]),
+            {
+              "class": 0,
+              "system:index": "25"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.53771946148407, 22.704062535368678]),
+            {
+              "class": 0,
+              "system:index": "26"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.53940388874543, 22.70322124814671]),
+            {
+              "class": 0,
+              "system:index": "27"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.78758027939926, 22.729897013524187]),
+            {
+              "class": 0,
+              "system:index": "28"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.87739089906208, 22.658499899638564]),
+            {
+              "class": 0,
+              "system:index": "29"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.81571896628638, 22.70269114467789]),
+            {
+              "class": 0,
+              "system:index": "30"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.84063315411142, 22.553425790380867]),
+            {
+              "class": 0,
+              "system:index": "31"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.81932083248324, 22.701717821258896]),
+            {
+              "class": 0,
+              "system:index": "32"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.91593394093644, 22.66540449827642]),
+            {
+              "class": 0,
+              "system:index": "33"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.76117815789443, 22.657422981423824]),
+            {
+              "class": 0,
+              "system:index": "34"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.76104941186172, 22.653185359104533]),
+            {
+              "class": 0,
+              "system:index": "35"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.8343850666046, 22.803873580497083]),
+            {
+              "class": 0,
+              "system:index": "36"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.83530869253394, 22.803481083769505]),
+            {
+              "class": 0,
+              "system:index": "37"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.79185653480396, 22.717391280080804]),
+            {
+              "class": 0,
+              "system:index": "38"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.7915775850664, 22.71756941701403]),
+            {
+              "class": 0,
+              "system:index": "39"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.78745771201953, 22.715788037247577]),
+            {
+              "class": 0,
+              "system:index": "40"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.71332317587691, 22.602887304727222]),
+            {
+              "class": 0,
+              "system:index": "41"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.71461063620406, 22.60419472727024]),
+            {
+              "class": 0,
+              "system:index": "42"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.70823973636202, 22.488894310922415]),
+            {
+              "class": 0,
+              "system:index": "43"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.70278948764376, 22.485166992408146]),
+            {
+              "class": 0,
+              "system:index": "44"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.88760426289211, 22.563386789594635]),
+            {
+              "class": 0,
+              "system:index": "45"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.88672449833523, 22.560335213873955]),
+            {
+              "class": 0,
+              "system:index": "46"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.89176705128322, 22.561563778453397]),
+            {
+              "class": 0,
+              "system:index": "47"
+            }),
+        ee.Feature(
+            ee.Geometry.Point([75.89571526295315, 22.55827437129335]),
+            {
+              "class": 0,
+              "system:index": "48"
+            })]);
+
+var s2 = ee.ImageCollection('COPERNICUS/S2_HARMONIZED');
+
+var geometry = IndoreBoundry.geometry();
+//Map.centerObject(geometry,10);
+
+var rgbVis = {
+  min: 0.0,
+  max: 3000,
+  bands: ['B4', 'B3', 'B2'],
+};
+
+// Write a function for Cloud masking
+
+var filtered = s2
+  .filter(ee.Filter.bounds(geometry))
+
+// Load the Cloud Score+ collection
+var csPlus = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED');
+var csPlusBands = csPlus.first().bandNames();
+
+// We need to add Cloud Score + bands to each Sentinel-2
+// image in the collection
+// This is done using the linkCollection() function
+var filteredS2WithCs = filtered.linkCollection(csPlus, csPlusBands);
+
+// Function to mask pixels with low CS+ QA scores.
+function maskLowQA(image) {
+  var qaBand = 'cs';
+  var clearThreshold = 0.5;
+  var mask = image.select(qaBand).gte(clearThreshold);
+  return image.updateMask(mask);
+}
+
+
+var filteredMasked = filteredS2WithCs
+  .map(maskLowQA)
+  .select('B.*');
+
+// January 2019
+var filtered2020 = filteredMasked.filter(ee.Filter.date('2020-05-01','2020-05-25'))
+var image2020 = filtered2020.median();
+// Display the input composite.
+Map.addLayer(image2020.clip(geometry), rgbVis, '2020',false);
+
+// January 2020
+var filtered2024 = filteredMasked.filter(ee.Filter.date('2024-05-01','2024-05-25'))
+var image2024 = filtered2024.median();
+// Display the input composite.
+Map.addLayer(image2024.clip(geometry), rgbVis, '2024',false);
+
+// Let's add an NDBI band that can improve the detection
+var addNDBI = function(image) {
+  var ndbi = image.normalizedDifference(['B8', 'B4']).rename(['ndbi']);
+  return image.addBands(ndbi);
+};
+
+var image2020NDVI = addNDBI(image2020);
+var image2024NDVI = addNDBI(image2024);
+// print(image2020NDVI)
+// print(image2024NDVI)
+Map.addLayer(image2020NDVI.clip(geometry),{ bands : 'ndbi', pallete: ['white','red']},'Image2020NDVI',false)
+Map.addLayer(image2024NDVI.clip(geometry),{ bands : 'ndbi',pallete: ['white','red']},'Image2024NDVI',false)
+// use addNDBI() function to add the NDBI band to both 2019 and 2020 composite images
+// Hint1: You can save the resulting image in the same variable to avoid changing 
+// a lot of code.
+// var image = addNDBI(image)
+
+var stackedImage2 = image2024NDVI.addBands(image2020NDVI)
+var stackedImage = image2024.addBands(image2020);
+// print(stackedImage)
+// print(stackedImage2)
+// Overlay the point on the image to get training data.
+var training = stackedImage2.sampleRegions({
+  collection: change.merge(nochange), 
+  properties: ['class'], 
+  scale: 10
+});
+
+// Train a classifier.
+var classifier = ee.Classifier.smileRandomForest(100).train({
+  features: training,  
+  classProperty: 'class', 
+  inputProperties: stackedImage2.bandNames()
+});
+
+// Classify the image.
+var classified = stackedImage2.classify(classifier);
+Map.addLayer(classified.clip(geometry), {min: 0, max: 1, palette: ['white', 'red']}, 'change'); 
+Map.addLayer(IndoreMIne,{},'MINES');
+print(classified)
+// change into the vactor file
+
+// var vector = classified.updateMask(classified).reduceToVectors({
+//   geometry: geometry , 
+//   scale: 10,
+//   eightConnected: false});
+  
+// Map.addLayer(vector);
+
+/*Export.table.toDrive({
+  collection: vector,
+  description: 'Indore_Mine_Area',
+  folder: 'earthengine/Indore_mine_AreaSHP',
+  fileNamePrefix: 'Indore_Mine_Area',
+  fileFormat: 'CSV'
+});*/
+
+
+// Export.table.toDrive({
+//     collection: vector,
+//     description: 'Indore_Mine_Area',
+//     folder: 'earthengine/Indore_mine_AreaSHP',
+//     fileNamePrefix: 'Indore_Mine_Area',
+    
+//     });
